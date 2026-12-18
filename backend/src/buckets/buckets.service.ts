@@ -80,6 +80,9 @@ export class BucketsService implements OnModuleInit {
       'SUPABASE_SERVICE_ROLE_KEY',
     );
 
+    console.log('SUPABASE_URL tersedia:', !!url);
+    console.log('SUPABASE_SERVICE_ROLE_KEY tersedia:', !!key);
+    
     if (!url || !key) {
       throw new Error(
         'Konfigurasi Supabase belum lengkap',
