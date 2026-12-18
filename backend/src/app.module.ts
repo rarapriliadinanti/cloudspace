@@ -1,11 +1,9 @@
 
-import { AppModule } from './app.module.js';
-
+import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
-
 import { BucketsModule } from './buckets/buckets.module.js';
 
 @Module({
@@ -13,14 +11,11 @@ import { BucketsModule } from './buckets/buckets.module.js';
     ConfigModule.forRoot({
       isGlobal: true,
     }),
-
     BucketsModule,
   ],
-
   controllers: [
     AppController,
   ],
-
   providers: [
     AppService,
   ],
