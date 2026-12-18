@@ -1,5 +1,5 @@
 
-import { Module } from '@nestjs/common';
+import { AppModule } from './app.module.js';
 
 import { ConfigModule } from '@nestjs/config';
 
