@@ -7,6 +7,13 @@ let serverPromise: Promise<any> | undefined;
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
+  // Izinkan frontend mengakses backend
+  app.enableCors({
+    origin: '*',
+    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
+    allowedHeaders: 'Content-Type, Authorization',
+  });
+
   await app.init();
 
   return app.getHttpAdapter().getInstance();
