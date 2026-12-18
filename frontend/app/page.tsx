@@ -10,7 +10,7 @@ import {
   FileImage, Trash2, Download, Eye, Plus, FolderPlus,
 } from 'lucide-react';
 
-const API = 'https://cloudspace-backend.vercel.app/api';
+const API = 'https://cloudspace-backend.vercel.app';
 
 type StorageFile = {
   name: string;
