@@ -83,10 +83,16 @@ export class BucketsService implements OnModuleInit {
     console.log('SUPABASE_URL tersedia:', !!url);
     console.log('SUPABASE_SERVICE_ROLE_KEY tersedia:', !!key);
     
-    if (!url || !key) {
-      throw new Error(
-        'Konfigurasi Supabase belum lengkap',
-      );
+   if (!url || !key) {
+  console.error('SUPABASE CONFIG CHECK:', {
+    urlExists: Boolean(url),
+    keyExists: Boolean(key),
+  });
+
+  throw new Error(
+    `Supabase config missing: URL=${Boolean(url)}, KEY=${Boolean(key)}`,
+  );
+     
     }
 
     this.supabase = createClient(url, key, {
